@@ -5,7 +5,7 @@ on:
       - "v*.*.*"
 jobs:
   publish-npm:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, isolated-public-release]
     environment: release # Optional: for enhanced security
     permissions:
       contents: read
@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
       - run: npm publish
   release:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, isolated-public-release]
     needs: [publish-npm]
     permissions:
       contents: write
